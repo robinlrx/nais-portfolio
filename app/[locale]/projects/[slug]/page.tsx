@@ -96,7 +96,7 @@ async function ProjectContent({ params }: PageProps) {
 	return (
 		<>
 			<main className="min-h-screen mt-header">
-				<section className="container mx-auto p-8 flex flex-col gap-4">
+				<section className="main-container flex flex-col gap-4">
 					<Link href={`/${locale}/projects`} className="hover:underline">
 						{locale === "fr" ? "← Tous les projets" : "← All projects"}
 					</Link>
@@ -139,7 +139,7 @@ async function ProjectContent({ params }: PageProps) {
 				)}
 				
 				{/* main content */}
-				<section className="container mx-auto p-8 flex flex-col gap-4">
+				<section className="main-container flex flex-col gap-4">
 					{/* content 1 */}
 					<div className="grid grid-cols-1 lg:grid-cols-2 gap-6 text-black">
 
@@ -149,7 +149,7 @@ async function ProjectContent({ params }: PageProps) {
 
 
 						<div className="prose text-black lg:p-6 lg:pl-0">
-							<LocalizedBody value={localizedContent1.body} />
+							<LocalizedBody value={localizedContent1.body} className="first-p-no-margin" />
 						</div>
 					</div>
 
@@ -167,7 +167,7 @@ async function ProjectContent({ params }: PageProps) {
 
 
 							<div className="prose text-black lg:p-6 lg:pl-0">
-								<LocalizedBody value={localizedContent2.body} />
+								<LocalizedBody value={localizedContent2.body} className="first-p-no-margin" />
 							</div>
 						</div>
 					}
@@ -180,13 +180,13 @@ async function ProjectContent({ params }: PageProps) {
 				{/* making-of optional */}
 				{galleryMaking.length != 0 &&
 					<section className="bg-[#F6F3EA] w-full">
-						<div className="container mx-auto p-8 flex flex-col gap-4">
+						<div className="main-container flex flex-col gap-4">
 							<div className="grid grid-cols-1 lg:grid-cols-2 gap-6 text-black">
 								<div className="lg:p-6 lg:pl-0">
 									<h2 className="text-4xl font-hago">{localizedMaking.heading}</h2>
 								</div>
 								<div className="prose text-black lg:p-6 lg:pl-0">
-									<LocalizedBody value={localizedMaking.body} />
+									<LocalizedBody value={localizedMaking.body} className="first-p-no-margin" />
 								</div>
 							</div>
 
@@ -198,7 +198,7 @@ async function ProjectContent({ params }: PageProps) {
 				}
 
 				{/* main content 2 */}
-				<section className="container mx-auto p-8 flex flex-col gap-4">
+				<section className="main-container pt-0 flex flex-col gap-4">
 					{/* content 3 */}
 					{localizedContent3 &&
 						<div className="grid grid-cols-1 lg:grid-cols-2 gap-6 text-black">
@@ -209,7 +209,7 @@ async function ProjectContent({ params }: PageProps) {
 
 
 							<div className="prose text-black lg:p-6 lg:pl-0">
-								<LocalizedBody value={localizedContent3.body} />
+								<LocalizedBody value={localizedContent3.body} className="first-p-no-margin" />
 							</div>
 						</div>
 					}
@@ -228,7 +228,7 @@ async function ProjectContent({ params }: PageProps) {
 				</section>
 
 				{/* credits */}
-				<section className="container mx-auto p-8 flex flex-col gap-4">
+				<section className="main-container flex flex-col gap-4">
 					<div className="border-t-2 border-black pt-6 pb-12">
 						<div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_2fr] lg:gap-8">
 							<h2 className="text-3xl font-hago tracking-tight text-black">

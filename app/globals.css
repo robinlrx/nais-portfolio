@@ -19,6 +19,16 @@
 	--spacing-header: 80px;
 }
 
+@utility first-p-no-margin {
+	@apply [&>p:first-child]:mt-0;
+}
+
+@layer components {
+	.main-container {
+		@apply container mx-auto p-8;
+	}
+}
+
 body {
 	background-color: white;
 }

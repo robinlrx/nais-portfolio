@@ -14,7 +14,7 @@ export default function ProjectsPage({ params }: Props) {
 	// ⚠️ Aucun "await params" ici : la page ne lit pas l'URL.
 	// La promesse est passée telle quelle au composant dans Suspense.
 	return (
-		<main className="container mx-auto min-h-screen p-8 border mt-header border-amber-600">
+		<main className="main-container min-h-screen border mt-header border-amber-600">
 			<Fallback>
 				<ProjectsContent params={params} />
 			</Fallback>

@@ -40,5 +40,13 @@ export const HOMEPAGE_QUERY = `*[
   _type == "homepage"
 ][0] {
   ...,
-  "bgVideo": bgVideo.asset->url
+  "bgVideo": bgVideo.asset->url,
+  projects[]-> {
+    _id,
+    slug,
+    title,
+    "video_poster": video_poster.asset->url,
+    duration,
+    client
+  }
 }`;
