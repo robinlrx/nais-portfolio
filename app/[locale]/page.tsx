@@ -70,10 +70,30 @@ async function HomeContent({ params }: Props) {
 
 
 			<section className="main-container flex flex-col justify-center items-center">
-				<div className="flex flex-col items-baseline relative">
-					<ColorTag color="yellow" className="z-3"><p>{introTags[0]}</p></ColorTag>
-					<ColorTag color="fushia" className="rotate-10 z-2 absolute top-0 right-0"><p>{introTags[1]}</p></ColorTag>
-					<ColorTag color="blue" className="-rotate-10 z-1 relative left-15 -top-1"><NextImage src={"/logo_nais-hoang_blanc.svg"} alt={"Logo Nais Hoang"} width={150} height={200} /></ColorTag>
+				<div className="flex flex-col justify-center relative">
+					<ColorTag color="yellow" className="z-30 self-baseline">
+						<p>{introTags[0]}</p>
+					</ColorTag>
+					<ColorTag
+						color="fushia"
+						className={`rotate-10 z-20 absolute top-0 ${
+						locale === "fr"
+							? "right-[5%] md:right-[2%]"
+							: "right-[20%] md:right-[16%]"
+						}`}
+					>
+						<p>{introTags[1]}</p>
+					</ColorTag>
+					<ColorTag
+						color="blue"
+						className={`-rotate-10 z-10 relative self-baseline ${
+						locale === "fr"
+							? "left-[25%] md:left-[30%]"
+							: "right-[-10%] md:-top-1 md:right-[-20%]"
+						}`}
+					>
+						<NextImage src="/logo_nais-hoang_blanc.svg" alt="Logo Nais Hoang" width={150} height={200} />
+					</ColorTag>
 				</div>
 
 				<LocalizedBody value={introText} className="max-w-[600px] text-center text-xl my-8"/>
@@ -88,9 +108,9 @@ async function HomeContent({ params }: Props) {
 				<div className="main-container">
 					<h1 className="text-4xl font-hago leading-tight">Séléction de projets</h1>
 				</div>
-				
+				{/*  
 				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-					{/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+					
 					{homepage.projects?.map((project: any) => (
 						<Link
 							key={project._id}
@@ -108,12 +128,12 @@ async function HomeContent({ params }: Props) {
 						)}
 
 						<div className="flex justify-center items-baseline gap-4 py-3 mb-6 text-black">
-							{/* Titre à gauche */}
+							
 							<h2 className="text-2xl font-hago">
 								{project.title?.[locale] ?? project.title?.[locale === "fr" ? "en" : "fr"]}
 							</h2>
 
-							{/* Client et durée à droite */}
+							
 							<div className="flex flex-col items-end text-right">
 								{project.client && <p>{project.client}</p>}
 								{project.duration && <p>{project.duration}</p>}
@@ -122,6 +142,7 @@ async function HomeContent({ params }: Props) {
 						</Link>
 					))}
 					</div>
+					*/}
 			</section>
 		</main>
 	);
