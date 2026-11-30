@@ -106,43 +106,53 @@ async function HomeContent({ params }: Props) {
 
 			<section>
 				<div className="main-container">
-					<h1 className="text-4xl font-hago leading-tight">Séléction de projets</h1>
+					<h1 className="text-4xl font-hago leading-tight">{locale === "fr" ? "Séléction de projets" : "Selected projects"}</h1>
 				</div>
-				{/*  
 				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-					
-					{homepage.projects?.map((project: any) => (
+					{homepage.projects?.map((project: SanityDocument) => (
 						<Link
 							key={project._id}
 							href={`/${locale}/projects/${project.slug.current}`}
 							className="group"
 						>
-						{project.video_poster && (
-							<Image
-								src={project.video_poster}
-								alt={project.title?.[locale] ?? ""}
-								width={700}
-								height={394}
-								className="w-full aspect-video object-cover"
-							/>
-						)}
+							{project.video_poster && (
+								<Image
+									src={'https://placehold.co/600x400/png'} // project.video_poster
+									alt={project.title?.[locale] ?? ""}
+									width={700}
+									height={394}
+									className="w-full aspect-video object-cover"
+								/>
+							)}
 
-						<div className="flex justify-center items-baseline gap-4 py-3 mb-6 text-black">
-							
-							<h2 className="text-2xl font-hago">
-								{project.title?.[locale] ?? project.title?.[locale === "fr" ? "en" : "fr"]}
-							</h2>
+							<div className="flex justify-center items-center gap-4 py-3 mb-6 text-black h-14">
+								<div className="bg-black w-0.5 h-6 shrink-0"></div>
 
-							
-							<div className="flex flex-col items-end text-right">
-								{project.client && <p>{project.client}</p>}
-								{project.duration && <p>{project.duration}</p>}
+								<div className="flex items-center gap-3">
+									<h2 className="text-2xl font-hago">
+										{project.title?.[locale] ?? project.title?.[locale === "fr" ? "en" : "fr"]}
+									</h2>
+
+									<NextImage src="/fleur-projet-thumb.svg" alt="icone fleur" width={15} height={15} />
+
+									<div className="flex flex-col uppercase text-sm">
+										{project.client && <p>{project.client}</p>}
+
+										{project.duration && (
+											<div className="flex items-center gap-2">
+												<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 7.59 8.48" className="h-2"><path d="M0,4.24c0-1.04,0-2.08,0-3.12,0-.16,0-.32.04-.47C.18.1.62-.13,1.15.07c.12.05.23.1.34.17,1.81,1.04,3.62,2.09,5.44,3.14.1.06.21.13.3.2.48.38.48.94,0,1.32-.11.09-.23.16-.36.24-1.77,1.02-3.54,2.05-5.32,3.07-.19.11-.41.2-.62.25-.38.09-.72-.11-.83-.48-.06-.19-.09-.4-.09-.6C0,6.33,0,5.29,0,4.24Z"/>
+												</svg>
+												<p>{project.duration}</p>
+											</div>
+										)}
+									</div>
+								</div>
+
+								<div className="bg-black w-0.5 h-6 shrink-0"></div>
 							</div>
-						</div>
 						</Link>
 					))}
 					</div>
-					*/}
 			</section>
 		</main>
 	);
