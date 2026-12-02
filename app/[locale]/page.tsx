@@ -40,7 +40,10 @@ async function HomeContent({ params }: Props) {
 	const otherLocale = locale === "fr" ? "en" : "fr";
 	const heroTitle = homepage.heroTitle?.[locale] ?? homepage.heroTitle?.[otherLocale];
 	const introTags = homepage.intro_tags?.[locale] ?? homepage.intro_tags?.[otherLocale];
-	const introText = homepage.intro_text?.[locale] ?? homepage.intro_text?.[otherLocale];
+	const introContent = {
+		heading: homepage?.intro_content?.heading?.[locale] ?? homepage?.intro_content?.heading?.[otherLocale],
+		body: homepage?.intro_content?.body?.[locale] ?? homepage?.intro_content?.body?.[otherLocale]
+	}
 
 	return (
 		<main className="min-h-screen">
@@ -69,38 +72,26 @@ async function HomeContent({ params }: Props) {
 			</section>
 
 
-			<section className="main-container flex flex-col justify-center items-center">
-				<div className="flex flex-col justify-center relative">
-					<ColorTag color="yellow" className="z-30 self-baseline">
+			<section className="main-container flex flex-col justify-center items-center gap-6">
+				<div className="flex justify-center items-center gap-2 pb-4">
+					<ColorTag color="yellow" className="-rotate-5">
 						<p>{introTags[0]}</p>
 					</ColorTag>
-					<ColorTag
-						color="fushia"
-						className={`rotate-10 z-20 absolute top-0 ${
-						locale === "fr"
-							? "right-[5%] md:right-[2%]"
-							: "right-[20%] md:right-[16%]"
-						}`}
-					>
+					<ColorTag color="fushia" className="rotate-7 text-nowrap">
 						<p>{introTags[1]}</p>
 					</ColorTag>
-					<ColorTag
-						color="blue"
-						className={`-rotate-10 z-10 relative self-baseline ${
-						locale === "fr"
-							? "left-[25%] md:left-[30%]"
-							: "right-[-10%] md:-top-1 md:right-[-20%]"
-						}`}
-					>
+					<ColorTag color="blue" className="-rotate-3">
 						<NextImage src="/logo_nais-hoang_blanc.svg" alt="Logo Nais Hoang" width={150} height={200} />
 					</ColorTag>
 				</div>
+				
+				<h1 className="text-4xl font-hago leading-tight text-center">{introContent.heading}</h1>
+				<LocalizedBody value={introContent.body} className="max-w-[600px] md:text-center text-xl"/>
 
-				<LocalizedBody value={introText} className="max-w-[600px] text-center text-xl my-8"/>
-
-				<div className="gap-2 flex flex-wrap justify-center items-center">
-					<ButtonLink text={locale === "fr" ? "Voir le showreel" : "See the showreel"} href={""}/>
-					<ButtonLink text={locale === "fr" ? "J'ai un brief à proposer" : "I have a brief to propose"} href={""}/>
+				<div className="gap-2 flex flex-col md:flex-row justify-center items-center w-full md:w-auto">
+					<ButtonLink color="blue" text={locale === "fr" ? "Voir le showreel" : "See the showreel"} href={""}/>
+					<ButtonLink color="yellow" text={locale === "fr" ? "Proposer un brief" : "Provide a brief"} href={""}/>
+					<ButtonLink text={locale === "fr" ? "M'écrire" : "Write to me"} href={""}/>
 				</div>
 			</section>
 
@@ -116,39 +107,28 @@ async function HomeContent({ params }: Props) {
 							className="group"
 						>
 							{project.video_poster && (
-								<Image
-									src={'https://placehold.co/600x400/png'} // project.video_poster
-									alt={project.title?.[locale] ?? ""}
-									width={700}
-									height={394}
-									className="w-full aspect-video object-cover"
-								/>
-							)}
-
-							<div className="flex justify-center items-center gap-4 py-3 mb-6 text-black h-14">
-								<div className="bg-black w-0.5 h-6 shrink-0"></div>
-
-								<div className="flex items-center gap-3">
-									<h2 className="text-2xl font-hago">
-										{project.title?.[locale] ?? project.title?.[locale === "fr" ? "en" : "fr"]}
-									</h2>
-
-									<NextImage src="/fleur-projet-thumb.svg" alt="icone fleur" width={15} height={15} />
-
-									<div className="flex flex-col uppercase text-sm">
-										{project.client && <p>{project.client}</p>}
-
-										{project.duration && (
-											<div className="flex items-center gap-2">
-												<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 7.59 8.48" className="h-2"><path d="M0,4.24c0-1.04,0-2.08,0-3.12,0-.16,0-.32.04-.47C.18.1.62-.13,1.15.07c.12.05.23.1.34.17,1.81,1.04,3.62,2.09,5.44,3.14.1.06.21.13.3.2.48.38.48.94,0,1.32-.11.09-.23.16-.36.24-1.77,1.02-3.54,2.05-5.32,3.07-.19.11-.41.2-.62.25-.38.09-.72-.11-.83-.48-.06-.19-.09-.4-.09-.6C0,6.33,0,5.29,0,4.24Z"/>
-												</svg>
-												<p>{project.duration}</p>
-											</div>
-										)}
+								<div className="relative">
+									<Image
+										src={project.video_poster} // project.video_poster 'https://placehold.co/600x400/png'
+										alt={project.title?.[locale] ?? ""}
+										width={700}
+										height={394}
+										className="w-full aspect-video object-cover z-0"
+									/>
+									<div className="flex items-center gap-2 px-3 py-1 bg-black/70 text-white font-semibold rounded-full absolute z-10 right-0 bottom-0 mb-3 mr-3">
+										<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 7.59 8.48" className="h-2.5"><path d="M0,4.24c0-1.04,0-2.08,0-3.12,0-.16,0-.32.04-.47C.18.1.62-.13,1.15.07c.12.05.23.1.34.17,1.81,1.04,3.62,2.09,5.44,3.14.1.06.21.13.3.2.48.38.48.94,0,1.32-.11.09-.23.16-.36.24-1.77,1.02-3.54,2.05-5.32,3.07-.19.11-.41.2-.62.25-.38.09-.72-.11-.83-.48-.06-.19-.09-.4-.09-.6C0,6.33,0,5.29,0,4.24Z" fill="currentColor"/>
+										</svg>
+										<p>{project.duration}</p>
 									</div>
 								</div>
+							)}
 
-								<div className="bg-black w-0.5 h-6 shrink-0"></div>
+							<div className="flex flex-col py-3 mb-6 min-h-20 main-container">
+								<p className="text-gray-500 uppercase font-bold">{project.client}</p>
+								<h2 className="text-2xl font-hago">
+									{project.title?.[locale] ?? project.title?.[locale === "fr" ? "en" : "fr"]}
+								</h2>
+
 							</div>
 						</Link>
 					))}

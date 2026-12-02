@@ -16,11 +16,11 @@ export const homePageType = {
 		defineField({title: 'Vidéo de fond', name: 'bgVideo', type: 'file'}),
 
 		defineField({title: 'Intro tags', name: 'intro_tags', type: 'localizedTags'}),
-		defineField({title: 'Intro texte', name: 'intro_text', type: 'localizedBody'}),
+		defineField({title: 'Intro contenu', name: 'intro_content', type: 'localizedContent'}),
 
 		defineField({title: 'Projets', name: 'projects',
-         type: 'array',
-         of: [defineArrayMember({ type: 'reference', to: [{type: 'project'}] })]
+			type: 'array',
+			of: [defineArrayMember({ type: 'reference', to: [{type: 'project'}] })]
 		}),
 	],
 };

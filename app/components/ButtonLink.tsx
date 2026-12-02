@@ -1,10 +1,16 @@
 import Link from "next/link";
+import { colorStyles } from "@/constants/button.styles";
+import type { Color } from "@/constants/button.styles";
 
-type ButtonLinkProps = { text: string; href: string }
+type ButtonLinkProps = {
+	text: string;
+	href: string;
+	color?: keyof Color
+}
 
-const ButtonLink = ({ text, href }: ButtonLinkProps ) => {
+const ButtonLink = ({ text, href, color = 'black' }: ButtonLinkProps ) => {
 	return (
-		<Link className="rounded-full px-3 py-1 text-lg sm:px-4 sm:py-1.5 font-open-sans border border-black bg-black text-white w-[250px] text-center font-bold text-nowrap" href={href}>
+		<Link className={`rounded-full px-5 py-3 font-open-sans border text-center font-bold text-nowrap self-stretch ${colorStyles[color]}`} href={href}>
 			{text}
 		</Link>
 	);
