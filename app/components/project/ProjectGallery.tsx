@@ -1,6 +1,6 @@
 import { Image } from "next-sanity/image";
 import { urlFor } from "@/sanity/lib/image"; // à adapter selon votre chemin
-import ProjectVideoGallery from "@/app/components/projects/ProjectVideoGallery";
+import ProjectVideoGallery from "@/app/components/project/ProjectVideoGallery";
 
 interface GalleryItem {
 	_key?: string;

@@ -7,8 +7,8 @@ import Fallback from "@/app/components/layout/Fallback";
 import { PROJECT_QUERY } from "@/constants/queries";
 import { fetchQuery } from "@/lib/fetchQuery";
 import TypeTag from "@/app/components/ui/TypeTag";
-import ProjectVideo from "@/app/components/projects/ProjectVideo";
-import ProjectGallery from "@/app/components/projects/ProjectGallery";
+import ProjectVideo from "@/app/components/project/ProjectVideo";
+import ProjectGallery from "@/app/components/project/ProjectGallery";
 import LocalizedBody from "@/app/components/layout/LocalizedBody";
 
 type PageProps = {
