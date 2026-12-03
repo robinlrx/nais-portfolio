@@ -1,15 +1,15 @@
 import { type SanityDocument } from "next-sanity";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import Skeleton from "@/app/components/Skeleton";
+import Skeleton from "@/app/components/ui/Skeleton";
 import { urlFor } from '@/lib/imageUrl';
-import Fallback from "@/app/components/Fallback";
+import Fallback from "@/app/components/layout/Fallback";
 import { PROJECT_QUERY } from "@/constants/queries";
 import { fetchQuery } from "@/lib/fetchQuery";
-import TypeTag from "@/app/components/TypeTag";
-import ProjectVideo from "@/app/components/ProjectVideo";
-import ProjectGallery from "@/app/components/ProjectGallery";
-import LocalizedBody from "@/app/components/LocalizedBody";
+import TypeTag from "@/app/components/ui/TypeTag";
+import ProjectVideo from "@/app/components/projects/ProjectVideo";
+import ProjectGallery from "@/app/components/projects/ProjectGallery";
+import LocalizedBody from "@/app/components/layout/LocalizedBody";
 
 type PageProps = {
 	params: Promise<{ locale: string; slug: string }>;

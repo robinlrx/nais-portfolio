@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import LanguageSwitcher from "@/app/components/LanguageSwitcher";
+import LanguageSwitcher from "@/app/components/navigation/LanguageSwitcher";
 
 type NavbarProps = {
 	switchPathOverride?: string;

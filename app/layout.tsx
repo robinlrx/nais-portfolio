@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { openSans, hago } from "@/lib/fonts";
-import ConditionalNavbar from "@/app/components/ConditionalNavbar";
+import ConditionalNavbar from "@/app/components/navigation/ConditionalNavbar";
 import { Suspense } from "react";
 
 export const metadata: Metadata = {

@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { type SanityDocument } from "next-sanity";
-import Fallback from "@/app/components/Fallback";
+import Fallback from "@/app/components/layout/Fallback";
 import { PROJECTSPAGE_QUERY } from "@/constants/queries";
 import { fetchQuery } from "@/lib/fetchQuery";
 

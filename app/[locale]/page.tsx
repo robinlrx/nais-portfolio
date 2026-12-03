@@ -1,12 +1,12 @@
 import { type SanityDocument } from "next-sanity";
 import { notFound } from "next/navigation";
 import NextImage from 'next/image'
-import Fallback from "@/app/components/Fallback";
+import Fallback from "@/app/components/layout/Fallback";
 import { HOMEPAGE_QUERY } from "@/constants/queries";
 import { fetchQuery } from "@/lib/fetchQuery";
-import LocalizedBody from "@/app/components/LocalizedBody";
-import ColorTag from "@/app/components/ColorTag";
-import ButtonLink from "@/app/components/ButtonLink";
+import LocalizedBody from "@/app/components/layout/LocalizedBody";
+import ColorTag from "@/app/components/ui/ColorTag";
+import ButtonLink from "@/app/components/ui/ButtonLink";
 import Link from "next/link";
 import { Image } from "next-sanity/image";
 
@@ -109,7 +109,7 @@ async function HomeContent({ params }: Props) {
 							{project.video_poster && (
 								<div className="relative">
 									<Image
-										src={project.video_poster} // project.video_poster 'https://placehold.co/600x400/png'
+										src={'https://placehold.co/600x400/png'} // project.video_poster 'https://placehold.co/600x400/png'
 										alt={project.title?.[locale] ?? ""}
 										width={700}
 										height={394}
