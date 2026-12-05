@@ -1,15 +1,17 @@
 import { type SanityDocument } from "next-sanity";
+import { Image } from "next-sanity/image";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Skeleton from "@/app/components/ui/Skeleton";
 import { urlFor } from '@/lib/imageUrl';
 import Fallback from "@/app/components/layout/Fallback";
-import { PROJECT_QUERY } from "@/constants/queries";
+import { PROJECT_QUERY, RANDOM_PROJECTS_QUERY } from "@/constants/queries";
 import { fetchQuery } from "@/lib/fetchQuery";
 import TypeTag from "@/app/components/ui/TypeTag";
 import ProjectVideo from "@/app/components/project/ProjectVideo";
 import ProjectGallery from "@/app/components/project/ProjectGallery";
 import LocalizedBody from "@/app/components/layout/LocalizedBody";
+import RandomProject from "@/app/components/project/RandomProject";
 
 type PageProps = {
 	params: Promise<{ locale: string; slug: string }>;
@@ -69,9 +71,6 @@ async function ProjectContent({ params }: PageProps) {
 	}
 	const galleryMaking = Array.isArray(project.gallery_making) ? project.gallery_making : [];
 
-
-	const galleryImages = Array.isArray(project.gallery) ? project.gallery : [];
-
 	const creditLabels: Record<string, Record<string, string>> = {
 		client: { fr: "Client", en: "Client" },
 		partners: { fr: "Partenaires", en: "Partners" },
@@ -92,6 +91,13 @@ async function ProjectContent({ params }: PageProps) {
 		{ label: creditLabels.animation[locale] ?? creditLabels.animation[otherLocale], value: project?.animation },
 		{ label: creditLabels.music[locale] ?? creditLabels.music[otherLocale], value: project?.music },
 	].filter((item) => Boolean(item.value && String(item.value).trim() !== ""));
+
+	// random project
+	const projects = await fetchQuery<SanityDocument[]>({
+		query: RANDOM_PROJECTS_QUERY,
+	});
+
+	const otherProjects = projects.filter((item) => item._id !== project._id);
 
 	return (
 		<>
@@ -179,8 +185,8 @@ async function ProjectContent({ params }: PageProps) {
 				
 				{/* making-of optional */}
 				{galleryMaking.length != 0 &&
-					<section className="bg-[#F6F3EA] w-full">
-						<div className="main-container flex flex-col gap-4">
+					<section className="main-container bg-[#F6F3EA] mb-8 md:mb-0">
+						<div className="flex flex-col gap-4">
 							<div className="grid grid-cols-1 lg:grid-cols-2 gap-6 text-black">
 								<div className="lg:p-6 lg:pl-0">
 									<h2 className="text-4xl font-hago">{localizedMaking.heading}</h2>
@@ -220,11 +226,6 @@ async function ProjectContent({ params }: PageProps) {
 						</div>
 					}
 					
-
-					{/* old */}
-					<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-						<ProjectGallery galleryImages={galleryImages} />
-					</div>
 				</section>
 
 				{/* credits */}
@@ -246,6 +247,9 @@ async function ProjectContent({ params }: PageProps) {
 						</div>
 					</div>
 				</section>
+
+				{/* next project */}
+				<RandomProject otherProjects={otherProjects} locale={locale} otherLocale={otherLocale} />
 			</main>
 		</>
 	);

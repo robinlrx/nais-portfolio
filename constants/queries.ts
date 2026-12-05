@@ -50,3 +50,10 @@ export const HOMEPAGE_QUERY = `*[
     client
   }
 }`;
+
+export const RANDOM_PROJECTS_QUERY = `*[_type == "project"] {
+  _id,
+  slug,
+  title,
+  "video_poster": video_poster.asset->url,
+}`;

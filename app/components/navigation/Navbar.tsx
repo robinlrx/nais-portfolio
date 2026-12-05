@@ -66,7 +66,7 @@ export default function Navbar({ switchPathOverride }: NavbarProps) {
 
 							return (
 								<li key={href}>
-									<Link href={fullHref} className={`rounded-full px-4 py-2 text-lg font-bold transition-colors duration-200 ${isActive ? "bg-yellow-400 text-black" 
+									<Link href={fullHref} className={`rounded-full px-4 py-2 text-lg font-bold transition-colors duration-200 ${isActive ? "bg-yellow text-black" 
 									: "text-white hover:text-yellow-400"}`}>
 										{label}
 									</Link>
