@@ -108,7 +108,7 @@ async function HomeContent({ params }: Props) {
 					))}
 				</div>
 
-				<div className="main-container py-0 my-20">
+				<div className="main-container py-0 mt-20 mb-10">
 					<div className="bg-blue text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6 px-4 md:px-10 py-4 md:py-8 group">
 						<div className="w-full md:w-auto">
 							<p className="uppercase font-open-sans font-bold text-xs tracking-wider mb-1 hidden md:block">
@@ -121,6 +121,10 @@ async function HomeContent({ params }: Props) {
 						<ButtonLink color="yellow" text={locale === "fr" ? "Voir tous les projets" : "See all project"} href={`/${locale}/projects`}/>
 					</div>
 				</div>
+			</section>
+
+			<section className="main-container">
+				<h1 className="text-4xl font-hago leading-tight">{locale === "fr" ? "Dernières actualités" : "Latest News"}</h1>
 			</section>
 		</main>
 	);

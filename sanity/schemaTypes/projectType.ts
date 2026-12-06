@@ -24,7 +24,7 @@ export const projectType = defineType({
 		defineField({
 			name: 'slug',
 			type: 'slug',
-			options: {source: 'title.fr'},
+			options: {source: 'title.en'},
 			validation: (rule) => rule.required(),
 		}),
 		defineField({title: 'Sous titre', name: 'subtitle', type: 'localizedString'}),
