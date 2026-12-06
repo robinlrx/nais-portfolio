@@ -88,16 +88,6 @@ export const projectType = defineType({
 		defineField({name: 'storyboard', title: 'Storyboard', type: 'array', initialValue: ["Naïs Hoang"], of: [defineArrayMember({type: 'string'})], options: {layout: 'tags'}}),
 		defineField({title: 'Animation', name: 'animation', type: 'array', initialValue: ["Naïs Hoang"], of: [defineArrayMember({type: 'string'})], options: {layout: 'tags'}}),
 		defineField({title: 'Musique', name: 'music', type: 'string'}),
-		
-		defineField({
-			name: 'gallery',
-			title: "Galerie d'images",
-			type: 'array',
-			of: [
-				defineArrayMember({type: 'image', options: {hotspot: true}}),
-				defineArrayMember({type: 'file', options: {accept: 'video/mp4'}}),
-			],
-		}),
-		defineField({title: 'Description', name: 'body', type: 'localizedBody'}),
+
 	],
 })
