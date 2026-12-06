@@ -90,9 +90,9 @@ async function HomeContent({ params }: Props) {
 				<LocalizedBody value={introContent.body} className="max-w-[600px] md:text-center text-xl"/>
 
 				<div className="gap-2 flex flex-col md:flex-row justify-center items-center w-full md:w-auto">
-					<ButtonLink color="blue" text={locale === "fr" ? "Voir le showreel" : "See the showreel"} href={""}/>
-					<ButtonLink color="yellow" text={locale === "fr" ? "Proposer un brief" : "Provide a brief"} href={""}/>
-					<ButtonLink text={locale === "fr" ? "M'écrire" : "Write to me"} href={""}/>
+					<ButtonLink color="blue" text={locale === "fr" ? "Voir le showreel" : "See the showreel"} href={""} stretch/>
+					<ButtonLink color="yellow" text={locale === "fr" ? "Proposer un brief" : "Provide a brief"} href={""} stretch/>
+					<ButtonLink text={locale === "fr" ? "M'écrire" : "Write to me"} href={""} stretch/>
 				</div>
 			</section>
 
@@ -106,7 +106,21 @@ async function HomeContent({ params }: Props) {
 							<ProjectPreview src={"https://placehold.co/600x400/png"} alt={project.title?.[locale] ?? ""} duration={project.duration} client={project.client} title={project.title?.[locale] ?? ""} />
 						</Link>
 					))}
+				</div>
+
+				<div className="main-container py-0 my-20">
+					<div className="bg-blue text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6 px-4 md:px-10 py-4 md:py-8 group">
+						<div className="w-full md:w-auto">
+							<p className="uppercase font-open-sans font-bold text-xs tracking-wider mb-1 hidden md:block">
+								{locale === "fr" ? "Motion design · identité visuelle · illustration" : "Motion design · visual identity · illustration"}
+							</p>
+							<h2 className="font-hago text-3xl md:text-5xl flex items-center gap-3">
+								{locale === "fr" ? "Envie d'en voir plus ?" : "Want to see more?"}
+							</h2>
+						</div>
+						<ButtonLink color="yellow" text={locale === "fr" ? "Voir tous les projets" : "See all project"} href={`/${locale}/projects`}/>
 					</div>
+				</div>
 			</section>
 		</main>
 	);

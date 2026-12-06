@@ -6,11 +6,12 @@ type ButtonLinkProps = {
 	text: string;
 	href: string;
 	color?: keyof Color
+	stretch?: boolean;
 }
 
-const ButtonLink = ({ text, href, color = 'black' }: ButtonLinkProps ) => {
+const ButtonLink = ({ text, href, color = 'black', stretch = false }: ButtonLinkProps ) => {
 	return (
-		<Link className={`rounded-full px-5 py-3 font-open-sans border text-center font-bold text-nowrap self-stretch ${colorStyles[color]}`} href={href}>
+		<Link className={`rounded-full px-5 py-3 font-open-sans border text-center font-bold text-nowrap h-fit ${stretch && 'self-stretch md:self-auto'} ${colorStyles[color]}`} href={href}>
 			{text}
 		</Link>
 	);
