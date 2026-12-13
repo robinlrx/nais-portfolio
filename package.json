@@ -9,19 +9,17 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@sanity/document-internationalization": "^6.2.43",
     "@sanity/image-url": "^2.1.1",
-    "@sanity/vision": "^5.31.2",
+    "@sanity/vision": "^7.0.0",
     "@videojs/react": "^10.5.0",
     "@videojs/vimeo-video": "^10.5.0",
     "@videojs/youtube-video": "^10.5.0",
     "next": "^16.4.6",
-    "next-sanity": "^13.3.4",
+    "next-sanity": "^13.5.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "sanity": "^7.0.0",
-    "sanity-plugin-internationalized-array": "^5.3.6",
-    "sanity-plugin-media": "^6.4.0",
+    "sanity-plugin-media": "^7.1.1",
     "styled-components": "^6.6.0"
   },
   "devDependencies": {

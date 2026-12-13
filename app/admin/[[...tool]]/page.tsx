@@ -7,6 +7,7 @@
  * https://github.com/sanity-io/next-sanity
  */
 
+import { Suspense } from 'react'
 import { NextStudio } from 'next-sanity/studio'
 import config from '../../../sanity.config'
 
@@ -15,5 +16,9 @@ import config from '../../../sanity.config'
 export { metadata, viewport } from 'next-sanity/studio'
 
 export default function StudioPage() {
-  return <NextStudio config={config} />
+  return (
+    <Suspense fallback={null}>
+      <NextStudio config={config} />
+    </Suspense>
+  )
 }
