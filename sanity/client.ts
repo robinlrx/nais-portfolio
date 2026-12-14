@@ -5,5 +5,5 @@ export const client = createClient({
 	projectId: projectId,
 	dataset: dataset,
 	apiVersion: apiVersion,
-	useCdn: false,
+	useCdn: true,
 });
